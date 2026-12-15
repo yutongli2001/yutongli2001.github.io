@@ -1,2 +1,1 @@
-
-Personal academic website
+Hello! Welcome to my personal website.
