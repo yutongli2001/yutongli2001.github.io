@@ -11,9 +11,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@500;700&amp;display=swap" rel="stylesheet">
   <style>
     :root {
-      --width: 58rem;             /* 正文和导航的最大宽度 */
-      --name-gap: 8rem;           /* 姓名与 Home 之间的距离 */
-      --link-gap: 2.65rem;        /* 导航链接之间的距离 */
+      --width: 58rem;          
+      --name-gap: 8rem;         
+      --link-gap: 2.65rem;    
       --nav-height: 4.65rem;
       --gutter: clamp(1.25rem, 5vw, 3.5rem);
       --text: #262d36;
@@ -46,7 +46,6 @@
     .skip-link { position: fixed; top: -10rem; left: 1rem; z-index: 2; background: white; }
     .skip-link:focus { top: 0.75rem; padding: 0.35rem 1rem; }
 
-    /* 顶部导航 */
     .site-nav {
       position: sticky;
       top: 0;
@@ -129,7 +128,6 @@
       color: var(--muted);
     }
 
-    /* 内容很少时，仍允许目标栏目滚动到导航栏下方。 */
     @media screen {
       .section:target::after {
         content: "";
@@ -190,7 +188,7 @@
         <li><a href="#home" aria-current="location">Home</a></li>
         <li><a href="#research">Research</a></li>
         <li><a href="#notes">Notes</a></li>
-        <li><a href="CV.pdf">CV</a></li>
+        <li><a href="cv.pdf">CV</a></li>
       </ul>
     </div>
   </nav>
@@ -201,8 +199,8 @@
         <h1 id="home-title">About me</h1>
         <div class="about-text">
           <p>
-            Hello! I am <strong>Yutong Li</strong>, a research assistant working with
-            Professor <a href="https://juspreetsandhu.me/">Juspreet Singh Sandhu</a>.
+            Hello! I am <strong>Yutong Li</strong>. I am working with
+            Prof. <a href="https://juspreetsandhu.me/">Juspreet Singh Sandhu as a research assistant</a>.
             Previously, I received my master’s degree in applied mathematics and statistics
             from Johns Hopkins University.
             Prior to this, I earned my bachelor’s degree in statistics from Nankai University.
@@ -219,12 +217,11 @@
       <div class="container">
         <h2 id="research-title">Research</h2>
         <ul class="content-list publications">
-          <!-- 增加论文时，复制一整段 <li> 到 </li>，替换题目、合作者和链接。 -->
           <li>
             <span class="work">On overlap concentration in the Curie–Weiss Random Field model</span>
             <span class="meta">
               With <a href="https://juspreetsandhu.me/">Juspreet Singh Sandhu</a>
-              and <a href="https://jshi.science/">Jonathan Shi</a>, 2026.
+              and <a href="https://jshi.science/">Jonathan Shi</a>.
               <a href="https://arxiv.org/abs/2609.08169">[arXiv]</a>
             </span>
           </li>
@@ -244,8 +241,6 @@
         <h2 id="notes-title">Notes</h2>
         <p class="empty">No notes posted yet.</p>
         <!--
-          有笔记后，删去上面的占位段落，取消下面列表的注释，换成你的文件名和标题。
-          例如文件放在仓库里的 notes 文件夹中，路径就从 notes/ 开始。
           <ul class="content-list">
             <li><a href="notes/example.pdf">Title of the note</a></li>
           </ul>
@@ -263,7 +258,6 @@
 
   <script>
     const nav = document.querySelector(".site-nav");
-    // 只高亮有对应栏目的页内链接，跳过 CV.pdf 等文件链接。
     const items = [...document.querySelectorAll('#navigation a[href^="#"]')]
       .map(link => ({ link, section: document.getElementById(link.hash.slice(1)) }))
       .filter(item => item.section);
@@ -295,27 +289,3 @@
   </script>
 </body>
 </html>
-<!--
-Template license
-MIT License
-
-Copyright (c) 2023-2026 Sen Li
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
--->
