@@ -9,7 +9,177 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@500;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --width: 58rem;             /* 正文和导航的最大宽度 */
+      --name-gap: 8rem;           /* 姓名与 Home 之间的距离 */
+      --link-gap: 2.65rem;        /* 导航链接之间的距离 */
+      --nav-height: 4.65rem;
+      --gutter: clamp(1.25rem, 5vw, 3.5rem);
+      --text: #262d36;
+      --heading: #162434;
+      --muted: #515e6c;
+      --link: #205f88;
+      --line: #d6dee4;
+      --sans: Mulish, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --body-font: "Times New Roman", Times, serif;
+      --title-font: Georgia, "Times New Roman", Times, serif;
+      --title-size: 1.95rem;      /* About me、Research、Notes 共用的桌面字号 */
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--nav-height); }
+    body {
+      margin: 0;
+      background: white;
+      color: var(--text);
+      font: 1.25rem/1.66 var(--body-font);
+      -webkit-text-size-adjust: 100%;
+    }
+    .container {
+      width: min(var(--width), 100% - 2 * var(--gutter));
+      margin-inline: auto;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 0.17em; }
+    a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+    .skip-link { position: fixed; top: -10rem; left: 1rem; z-index: 2; background: white; }
+    .skip-link:focus { top: 0.75rem; padding: 0.35rem 1rem; }
+
+    /* 顶部导航 */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: white;
+      border-bottom: 1px solid var(--line);
+      font: 700 13px/1.6 var(--sans);
+    }
+    .nav-inner, .nav-links { display: flex; align-items: center; }
+    .nav-inner {
+      min-height: calc(var(--nav-height) - 1px);
+      gap: min(11vw, var(--name-gap));
+    }
+    .brand {
+      color: #000;
+      font-size: 21px;
+      white-space: nowrap;
+    }
+    .nav-links {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      gap: min(4.1vw, var(--link-gap));
+    }
+    .nav-links a {
+      display: block;
+      padding-block: 0.75rem;
+      color: #606570;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .site-nav a:hover, .nav-links a[aria-current] { color: var(--link); }
+    .nav-links a[aria-current], .nav-links a:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.55em;
+    }
+    .brand:hover { text-decoration: none; }
+
+    /* 正文 */
+    .section { position: relative; }
+    .section .container {
+      padding-block: 2.55rem 2.7rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .about .container { padding-top: 3rem; }
+    h1, h2 {
+      margin: 0 0 1.1rem;
+      font-family: var(--title-font);
+      font-size: var(--title-size);
+      line-height: 1.18;
+      font-weight: 400;
+      color: var(--heading);
+    }
+    p { margin: 0; text-wrap: pretty; }
+    p + p { margin-top: 1.15rem; }
+    strong { color: var(--heading); font-weight: 700; }
+    .keep-together { white-space: nowrap; }
+    .about-text a {
+      text-decoration: underline;
+      text-decoration-color: #a5bfce;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.16em;
+    }
+    .about-text a:hover { text-decoration-color: currentColor; }
+    .content-list { margin: 0; padding-left: 1.15em; }
+    .content-list li { padding-left: 0.24em; overflow-wrap: anywhere; }
+    .content-list li + li { margin-top: 1.15rem; }
+    .content-list li::marker { font-size: 0.77em; color: #61798e; }
+    .work { font-weight: 400; color: var(--heading); }
+    .meta, .empty { font-size: 1.125rem; color: var(--muted); }
+    .meta { display: block; margin-top: 0.1rem; }
+    .meta a { white-space: nowrap; }
+    .empty { font-style: italic; }
+    .site-footer .container {
+      display: flex;
+      justify-content: space-between;
+      padding-block: 1.65rem 2.25rem;
+      font: 500 0.93rem/1.5 var(--sans);
+      color: var(--muted);
+    }
+
+    /* 内容很少时，仍允许目标栏目滚动到导航栏下方。 */
+    @media screen {
+      .section:target::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1px;
+        height: calc(100vh - var(--nav-height));
+        height: calc(100dvh - var(--nav-height));
+        pointer-events: none;
+      }
+    }
+
+    /* 手机和平板 */
+    @media (max-width: 800px) {
+      .site-nav { font-size: 12px; }
+      .brand { font-size: 19px; }
+    }
+    @media (max-width: 46rem) {
+      :root {
+        --nav-height: 4.1rem;
+        --title-size: 1.7rem;     /* 三个栏目共用的手机字号 */
+      }
+      body { font-size: 1.16rem; line-height: 1.6; }
+      .nav-inner { gap: 0.7rem; justify-content: space-between; }
+      .nav-links { gap: clamp(0.72rem, 3.25vw, 1.55rem); }
+      .section .container { padding-block: 2rem; }
+      .about .container { padding-top: 2.25rem; }
+      h1, h2 { margin-bottom: 0.9rem; }
+      .meta, .empty { font-size: 1.055rem; }
+      .meta a { white-space: normal; }
+    }
+    @media (max-width: 24rem) {
+      :root { --nav-height: 6.15rem; }
+      .nav-inner { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.1rem; }
+      .brand { padding-top: 0.45rem; }
+      .nav-links { justify-content: space-between; width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+    @media print {
+      .site-nav, .skip-link, .site-footer { display: none; }
+      .container { width: 100%; }
+      .section .container { padding-block: 1rem; }
+      body, .meta { font-size: 11pt; }
+      h1, h2 { font-size: 18pt; }
+      li { break-inside: avoid; }
+    }
+  </style>
 </head>
 <body id="page-top">
   <a class="skip-link" href="#home">Skip to content</a>
@@ -53,9 +223,9 @@
           <li>
             <span class="work">On overlap concentration in the Curie–Weiss Random Field model</span>
             <span class="meta">
-              <a href="https://arxiv.org/abs/2609.08169">[arXiv]</a>
               With <a href="https://juspreetsandhu.me/">Juspreet Singh Sandhu</a>
               and <a href="https://jshi.science/">Jonathan Shi</a>, 2026.
+              <a href="https://arxiv.org/abs/2609.08169">[arXiv]</a>
             </span>
           </li>
           <!-- <li>
@@ -91,6 +261,61 @@
     </div>
   </footer>
 
-  <script src="script.js" defer></script>
+  <script>
+    const nav = document.querySelector(".site-nav");
+    // 只高亮有对应栏目的页内链接，跳过 CV.pdf 等文件链接。
+    const items = [...document.querySelectorAll('#navigation a[href^="#"]')]
+      .map(link => ({ link, section: document.getElementById(link.hash.slice(1)) }))
+      .filter(item => item.section);
+
+    function updateCurrentSection() {
+      if (!nav || !items.length) return;
+      const top = nav.offsetHeight;
+      const threshold = top + Math.min(110, window.innerHeight * 0.2);
+      let active = 0;
+      items.forEach(({ section }, i) => {
+        if (section.getBoundingClientRect().top <= threshold) active = i;
+      });
+
+      const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      if (bottom && window.scrollY > 1 && Math.abs(items[active].section.getBoundingClientRect().top - top) > 2) {
+        active = items.length - 1;
+      }
+      items.forEach(({ link }, i) => {
+        if (i === active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+
+    window.addEventListener("scroll", updateCurrentSection, { passive: true });
+    window.addEventListener("resize", updateCurrentSection);
+    window.addEventListener("hashchange", updateCurrentSection);
+    window.addEventListener("pageshow", updateCurrentSection);
+    updateCurrentSection();
+  </script>
 </body>
 </html>
+<!--
+Template license
+MIT License
+
+Copyright (c) 2023-2026 Sen Li
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
