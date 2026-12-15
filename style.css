@@ -11,7 +11,7 @@
   --line: #d6dee4;
   --sans: Mulish, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
 }
-
+ 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: var(--nav-height); }
 body {
