@@ -1,1 +1,17 @@
+:root {
+    --page-width: 920px;
+    --name-gap: 120px;
+    --link-gap: 42px;
+    --font-size: 1.25rem;
+    --line-height: 1.65;
+    --link-color: #155e89;
+    --text: #252c36;
+    --heading: #172638;
+    --rule: #d5dde4;
+    --nav-height: 74px;
+    --side: 5vw;
+}
+font: var(--font-size)/var(--line-height)
+      "Times New Roman", Times, serif;
+
 
