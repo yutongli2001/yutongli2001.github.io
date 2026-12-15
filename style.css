@@ -9,16 +9,18 @@
   --muted: #515e6c;
   --link: #205f88;
   --line: #d6dee4;
-  --sans: Mulish, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --sans: Mulish, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --serif: Georgia, "Times New Roman", Times, serif;
+  --title-size: 1.95rem;      /* About me、Research、Notes 共用的桌面字号 */
 }
- 
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: var(--nav-height); }
 body {
   margin: 0;
   background: white;
   color: var(--text);
-  font: 1.25rem/1.66 "STIX Two Text", "Times New Roman", Times, serif;
+  font: 1.25rem/1.66 var(--serif);
   -webkit-text-size-adjust: 100%;
 }
 .container {
@@ -38,7 +40,7 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
   z-index: 1;
   background: white;
   border-bottom: 1px solid var(--line);
-  font: 600 1.0625rem/1.3 var(--sans);
+  font: 700 13px/1.6 var(--sans);
 }
 .nav-inner, .nav-links { display: flex; align-items: center; }
 .nav-inner {
@@ -46,10 +48,8 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
   gap: min(11vw, var(--name-gap));
 }
 .brand {
-  color: var(--heading);
-  font-weight: 700;
-  font-size: 1.48rem;
-  letter-spacing: -0.025em;
+  color: #000;
+  font-size: 21px;
   white-space: nowrap;
 }
 .nav-links {
@@ -58,7 +58,13 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
   list-style: none;
   gap: min(4.1vw, var(--link-gap));
 }
-.nav-links a { display: block; color: #424b57; padding-block: 0.69rem; }
+.nav-links a {
+  display: block;
+  padding-block: 0.75rem;
+  color: #606570;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
 .site-nav a:hover, .nav-links a[aria-current] { color: var(--link); }
 .nav-links a[aria-current], .nav-links a:hover {
   text-decoration: underline;
@@ -76,16 +82,14 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
 .about .container { padding-top: 3rem; }
 h1, h2 {
   margin: 0 0 1.1rem;
-  font-size: 1.95rem;
+  font-size: var(--title-size);
   line-height: 1.18;
-  font-weight: 600;
-  letter-spacing: -0.018em;
+  font-weight: 400;
   color: var(--heading);
 }
-h1 { font-size: 2.18rem; }
 p { margin: 0; text-wrap: pretty; }
 p + p { margin-top: 1.15rem; }
-strong { color: var(--heading); font-weight: 600; }
+strong { color: var(--heading); font-weight: 700; }
 .keep-together { white-space: nowrap; }
 .about-text a {
   text-decoration: underline;
@@ -98,16 +102,11 @@ strong { color: var(--heading); font-weight: 600; }
 .content-list li { padding-left: 0.24em; overflow-wrap: anywhere; }
 .content-list li + li { margin-top: 1.15rem; }
 .content-list li::marker { font-size: 0.77em; color: #61798e; }
-.work { font-weight: 600; color: var(--heading); }
+.work { font-weight: 400; color: var(--heading); }
 .meta, .empty { font-size: 1.125rem; color: var(--muted); }
 .meta { display: block; margin-top: 0.1rem; }
 .meta a { white-space: nowrap; }
 .empty { font-style: italic; }
-dl { display: grid; grid-template-columns: max-content 1fr; column-gap: 2rem; margin: 0; }
-dt { font-weight: 600; }
-dd { margin: 0; grid-column: 2; }
-dt:not(:first-child), dt:not(:first-child) + dd { margin-top: 0.8rem; }
-.cv-link { margin-top: 1rem; }
 .site-footer .container {
   display: flex;
   justify-content: space-between;
@@ -116,7 +115,7 @@ dt:not(:first-child), dt:not(:first-child) + dd { margin-top: 0.8rem; }
   color: var(--muted);
 }
 
-/* 内容很少时，仍允许 Notes 和 CV 滚动到导航栏下方。 */
+/* 内容很少时，仍允许目标栏目滚动到导航栏下方。 */
 @media screen {
   .section:target::after {
     content: "";
@@ -131,28 +130,29 @@ dt:not(:first-child), dt:not(:first-child) + dd { margin-top: 0.8rem; }
 }
 
 /* 手机和平板 */
+@media (max-width: 800px) {
+  .site-nav { font-size: 12px; }
+  .brand { font-size: 19px; }
+}
 @media (max-width: 46rem) {
-  :root { --nav-height: 4.1rem; }
+  :root {
+    --nav-height: 4.1rem;
+    --title-size: 1.7rem;     /* 三个栏目共用的手机字号 */
+  }
   body { font-size: 1.16rem; line-height: 1.6; }
   .nav-inner { gap: 0.7rem; justify-content: space-between; }
-  .brand { font-size: clamp(1.13rem, 4.9vw, 1.36rem); }
-  .nav-links { gap: clamp(0.78rem, 3.5vw, 1.55rem); font-size: clamp(0.9rem, 3.7vw, 1.02rem); }
+  .nav-links { gap: clamp(0.72rem, 3.25vw, 1.55rem); }
   .section .container { padding-block: 2rem; }
   .about .container { padding-top: 2.25rem; }
   h1, h2 { margin-bottom: 0.9rem; }
-  h1 { font-size: 1.9rem; }
-  h2 { font-size: 1.7rem; }
   .meta, .empty { font-size: 1.055rem; }
   .meta a { white-space: normal; }
-  dl { display: block; }
-  dt:not(:first-child) + dd { margin-top: 0; }
-  dd + dd { margin-top: 0.36rem; }
 }
 @media (max-width: 24rem) {
   :root { --nav-height: 6.15rem; }
   .nav-inner { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.1rem; }
-  .brand { font-size: 1.25rem; padding-top: 0.45rem; }
-  .nav-links { justify-content: space-between; width: 100%; font-size: 0.97rem; }
+  .brand { padding-top: 0.45rem; }
+  .nav-links { justify-content: space-between; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -165,5 +165,3 @@ dt:not(:first-child), dt:not(:first-child) + dd { margin-top: 0.8rem; }
   h1, h2 { font-size: 18pt; }
   li { break-inside: avoid; }
 }
-
-
